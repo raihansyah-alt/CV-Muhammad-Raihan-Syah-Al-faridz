@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio Muhammad Raihan Syah Al-faridz, mahasiswa Bisnis Digital dan pelatih sepak bola muda di Kuningan.">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Raihan Syah Al-faridz — Portofolio">
+  <meta property="og:description" content="Mahasiswa Bisnis Digital, pelatih sepak bola muda, dan pembelajar sepanjang hayat.">
+  <meta property="og:image" content="assets/foto-profil.jpg">
+  <title>Muhammad Raihan Syah Al-faridz — Portofolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #edf2fb;
+      --ink: #17233c;
+      --muted: #64718a;
+      --line: #dce3ef;
+      --accent: #2659d9;
+      --accent-strong: #1b43ad;
+      --accent-soft: #e5edff;
+      --glow: rgba(38, 89, 217, .14);
+      --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --radius: 22px;
+      font-family: var(--font);
+      scroll-behavior: smooth;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101725;
+      --surface: #182337;
+      --surface-soft: #202e45;
+      --ink: #f2f5fc;
+      --muted: #a6b2c7;
+      --line: #30405a;
+      --accent: #8eafff;
+      --accent-strong: #b4c9ff;
+      --accent-soft: #25395f;
+      --glow: rgba(65, 106, 201, .22);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 20;
+      padding: 10px 14px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Navigasi */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--page) 91%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: .92rem;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .8rem;
+      letter-spacing: .02em;
+    }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-toggle {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      align-items: center;
+      gap: 42px;
+      min-height: 610px;
+      padding-block: 72px;
+      overflow: hidden;
+    }
+    .hero::before {
+      position: absolute;
+      top: 55px;
+      right: -120px;
+      width: 470px;
+      height: 470px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      box-shadow: 0 0 0 44px var(--glow), 0 0 0 88px color-mix(in srgb, var(--glow) 45%, transparent);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; order: 2; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 2px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(2.7rem, 8vw, 5.3rem);
+      letter-spacing: -.065em;
+      line-height: 1.02;
+    }
+    h1 span { color: var(--accent); }
+    .hero-summary {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.16rem);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 21px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--accent-strong); }
+    .button.secondary { background: transparent; color: var(--accent); }
+    .button.secondary:hover { background: var(--accent-soft); }
+    .portrait-wrap {
+      position: relative;
+      z-index: 1;
+      order: 1;
+      justify-self: center;
+      width: min(270px, 72vw);
+      aspect-ratio: 4 / 5;
+      padding: 8px;
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+      border-radius: 46% 46% 28px 28px;
+      background: linear-gradient(145deg, var(--surface), var(--accent-soft));
+      box-shadow: 0 24px 70px var(--glow);
+      transform: rotate(2deg);
+    }
+    .portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      object-position: center 24%;
+      transform: rotate(-2deg);
+    }
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      border-radius: inherit;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 3.4rem;
+      font-weight: 800;
+    }
+    .portrait-fallback.visible { display: flex; }
+
+    /* Bagian konten */
+    .section { padding-block: 74px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; line-height: 1.15; }
+    .about-grid { display: grid; gap: 22px; }
+    .about-copy, .note-card, .info-card, .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .about-copy { padding: clamp(22px, 5vw, 38px); }
+    .about-copy p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .about-copy p + p { margin-top: 15px; }
+    .note-card { padding: 24px; background: var(--surface-soft); }
+    .note-card strong { display: block; margin-bottom: 7px; }
+    .note-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .education-grid { display: grid; gap: 16px; }
+    .info-card { padding: 22px; }
+    .info-card .date { color: var(--accent); font-size: .79rem; font-weight: 750; letter-spacing: .04em; }
+    .info-card h3 { margin: 8px 0 4px; font-size: 1.13rem; }
+    .info-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .card-detail { margin-top: 13px !important; padding-top: 13px; border-top: 1px solid var(--line); }
+
+    .skills-layout { display: grid; gap: 20px; }
+    .skill-group {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .skill-group h3 { margin: 0 0 17px; font-size: 1rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-tag {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--page);
+      color: var(--muted);
+      font-size: .83rem;
+    }
+    .skill-tag em { color: var(--accent); font-size: .76rem; font-style: normal; font-weight: 700; }
+
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item {
+      position: relative;
+      padding: 23px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .timeline-item::before {
+      position: absolute;
+      top: 29px;
+      left: -5px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--page);
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+    .timeline-item .date { color: var(--accent); font-size: .79rem; font-weight: 750; }
+    .timeline-item h3 { margin: 7px 0 2px; font-size: 1.08rem; }
+    .timeline-item .place { margin: 0; color: var(--muted); font-size: .9rem; }
+    .timeline-item ul { margin: 13px 0 0; padding-left: 19px; color: var(--muted); font-size: .9rem; }
+    .timeline-item li + li { margin-top: 5px; }
+
+    .achievement-grid { display: grid; gap: 13px; }
+    .achievement {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+    .achievement-mark {
+      display: grid;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+    .achievement strong { display: block; line-height: 1.4; }
+    .achievement span { display: block; margin-top: 4px; color: var(--muted); font-size: .84rem; }
+
+    /* Kontak dan footer */
+    .contact-card {
+      display: grid;
+      gap: 24px;
+      padding: clamp(24px, 5vw, 42px);
+      background: var(--surface-soft);
+    }
+    .contact-card p { max-width: 560px; margin: 10px 0 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; align-content: center; }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .84rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    footer { padding-block: 24px; color: var(--muted); font-size: .81rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+    .footer-inner p { margin: 0; }
+
+    @media (min-width: 700px) {
+      .hero { grid-template-columns: minmax(0, 1fr) 310px; gap: 54px; }
+      .hero-copy { order: 1; }
+      .portrait-wrap { order: 2; width: 290px; }
+      .hero::before { right: -90px; }
+      .about-grid { grid-template-columns: minmax(0, 1.6fr) minmax(220px, .8fr); }
+      .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-card { grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+    @media (min-width: 1000px) {
+      .hero { min-height: 650px; grid-template-columns: minmax(0, 1fr) 350px; }
+      .portrait-wrap { width: 330px; }
+      .skills-layout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .nav { min-height: 64px; flex-wrap: wrap; padding-block: 10px; }
+      .nav-right { gap: 10px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .76rem; }
+      .brand { font-size: .82rem; }
+      .brand-mark { width: 32px; height: 32px; }
+      .theme-toggle { width: 36px; height: 36px; }
+      .hero { min-height: auto; gap: 31px; padding-block: 54px 60px; }
+      .hero::before { top: 20px; right: -170px; width: 340px; height: 340px; }
+      .section { padding-block: 56px; }
+      .section-heading { margin-bottom: 22px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand { max-width: 195px; white-space: normal; line-height: 1.2; }
+      .nav-right { gap: 7px; }
+      .nav-links { gap: 9px; }
+      .nav-links a { font-size: .71rem; }
+      .hero { padding-top: 42px; }
+      .hero-actions .button { flex: 1 1 145px; padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Beranda — Muhammad Raihan Syah Al-faridz">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span>Muhammad Raihan Syah Al-faridz</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#tentang">Tentang</a>
+          <a href="#pendidikan">Pendidikan</a>
+          <a href="#pengalaman">Pengalaman</a>
+          <a href="#kontak">Kontak</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false" title="Ganti tema">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="hero wrap" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Bisnis digital &amp; sepak bola</p>
+        <h1 id="hero-title">Halo, saya<br><span>Faridz.</span></h1>
+        <p class="hero-summary">Mahasiswa Bisnis Digital Universitas Kuningan yang tertarik pada digital marketing dan analisis data. Di luar kampus, saya mengembangkan diri sebagai pelatih sepak bola muda.</p>
+        <div class="hero-meta">
+          <span><span aria-hidden="true">⌖</span> Kabupaten Kuningan, Jawa Barat</span>
+          <span><span aria-hidden="true">◉</span> Mahasiswa semester 5</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#kontak">Mari terhubung <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#tentang">Kenali saya</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="assets/foto-profil.jpg" alt="Foto Muhammad Raihan Syah Al-faridz" onerror="this.hidden=true; this.nextElementSibling.classList.add('visible')">
+        <div class="portrait-fallback" aria-label="Inisial Muhammad Raihan Syah Al-faridz">MR</div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang" aria-labelledby="tentang-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">Sedikit tentang saya</p><h2 id="tentang-title">Tumbuh dengan<br>tujuan yang jelas.</h2></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Saya lahir di Kuningan pada 16 Desember 2006. Sepak bola adalah salah satu minat terbesar saya; Lisensi D Diploma menjadi bekal untuk terus belajar dan mengembangkan karier di dunia kepelatihan.</p>
+            <p>Saat ini saya berfokus membangun karier, mengembangkan potensi diri, dan meraih tujuan jangka panjang. Saya nyaman bekerja dalam suasana yang tenang dan kondusif, serta selalu terbuka untuk belajar hal baru.</p>
+          </div>
+          <aside class="note-card">
+            <strong>Di lapangan dan di kelas</strong>
+            <p>Saya membawa semangat kerja sama dari sepak bola ke dunia bisnis digital—dua ruang yang sama-sama membutuhkan disiplin, komunikasi, dan kemauan untuk berkembang.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pendidikan" aria-labelledby="pendidikan-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">Latar belakang</p><h2 id="pendidikan-title">Pendidikan</h2></div>
+        </div>
+        <div class="education-grid">
+          <article class="info-card">
+            <span class="date">2025–2026 · Angkatan 2025</span>
+            <h3>Universitas Kuningan</h3>
+            <p>Program Studi Bisnis Digital</p>
+            <p class="card-detail">IPK 3,8 · Anggota aktif Himpunan Mahasiswa Bisnis Digital</p>
+          </article>
+          <article class="info-card">
+            <span class="date">Pendidikan menengah</span>
+            <h3>SMA Negeri 3 Kuningan</h3>
+            <p>Ketua ekstrakurikuler futsal, periode 2024–2025</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="keahlian" aria-labelledby="keahlian-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">Yang saya kembangkan</p><h2 id="keahlian-title">Keahlian</h2></div>
+        </div>
+        <div class="skills-layout">
+          <div class="skill-group">
+            <h3>Hard skill</h3>
+            <div class="skill-list">
+              <span class="skill-tag">Microsoft Word <em>· Menengah</em></span>
+              <span class="skill-tag">Microsoft Excel <em>· Menengah</em></span>
+              <span class="skill-tag">Canva <em>· Menengah</em></span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <div class="skill-list">
+              <span class="skill-tag">GitHub <em>· Menengah</em></span>
+              <span class="skill-tag">VS Code <em>· Menengah</em></span>
+              <span class="skill-tag">CapCut <em>· Menengah</em></span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Soft skill</h3>
+            <div class="skill-list">
+              <span class="skill-tag">Komunikasi</span>
+              <span class="skill-tag">Kerja tim</span>
+              <span class="skill-tag">Kedisiplinan</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Bahasa</h3>
+            <div class="skill-list">
+              <span class="skill-tag">Bahasa Inggris <em>· Pemula</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pengalaman" aria-labelledby="pengalaman-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">Belajar lewat kontribusi</p><h2 id="pengalaman-title">Pengalaman</h2></div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="date">2025–sekarang</span>
+            <h3>Anggota Himpunan Mahasiswa</h3>
+            <p class="place">Universitas Kuningan · Bisnis Digital</p>
+            <ul>
+              <li>Berpartisipasi dalam kegiatan dan program kerja himpunan.</li>
+              <li>Berkontribusi dalam kerja sama tim dan pelaksanaan kegiatan organisasi.</li>
+              <li>Mengembangkan komunikasi, kepemimpinan, dan kemampuan berorganisasi.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <span class="date">2024–2025</span>
+            <h3>Ketua Ekstrakurikuler Futsal</h3>
+            <p class="place">SMA Negeri 3 Kuningan</p>
+            <ul>
+              <li>Memimpin dan mengoordinasikan anggota ekstrakurikuler futsal.</li>
+              <li>Mengatur jadwal dan latihan rutin.</li>
+              <li>Membangun kerja sama, kedisiplinan, dan kekompakan anggota.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <span class="date">Saat ini</span>
+            <h3>Pelatih sepak bola</h3>
+            <p class="place">SSB Turangga Sakti Kuningan</p>
+            <ul>
+              <li>Mengembangkan pengalaman kepelatihan sepak bola usia muda.</li>
+              <li>Berbekal Lisensi D Diploma.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prestasi" aria-labelledby="prestasi-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">Momen yang berarti</p><h2 id="prestasi-title">Prestasi futsal</h2></div>
+        </div>
+        <div class="achievement-grid">
+          <article class="achievement">
+            <span class="achievement-mark" aria-hidden="true">01</span>
+            <div><strong>Juara 1 — Lomba futsal antar-SMA se-wilayah 3</strong><span>SEO (Sport Event Organizer) · 2023</span></div>
+          </article>
+          <article class="achievement">
+            <span class="achievement-mark" aria-hidden="true">02</span>
+            <div><strong>Juara 2 — Lomba futsal antar-kabupaten</strong><span>SEO (Sport Event Organizer) · 2023</span></div>
+          </article>
+          <article class="achievement">
+            <span class="achievement-mark" aria-hidden="true">03</span>
+            <div><strong>Juara 3 — Lomba futsal</strong><span>Liga Foundation · 2024</span></div>
+          </article>
+          <article class="achievement">
+            <span class="achievement-mark" aria-hidden="true">04</span>
+            <div><strong>Juara 3 — Lomba futsal</strong><span>Gempita Kemerdekaan · 2024</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak" aria-labelledby="kontak-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <p class="section-kicker">Terbuka untuk terhubung</p>
+            <h2 id="kontak-title">Punya kesempatan<br>atau ide menarik?</h2>
+            <p>Silakan hubungi saya untuk berdiskusi, berkolaborasi, atau sekadar menyapa.</p>
+          </div>
+          <div class="contact-links" aria-label="Kontak dan media sosial">
+            <a class="contact-link" href="mailto:Raihanfaridz11@gmail.com">Email</a>
+            <a class="contact-link" href="https://github.com/raihansyah-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="contact-link" href="https://instagram.com/raihanfrdz21" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="contact-link" href="https://wa.me/6283869262027" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Muhammad Raihan Syah Al-faridz</p>
+      <p>Dibuat dengan semangat untuk terus bertumbuh.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeButton = document.querySelector(".theme-toggle");
+    themeButton.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeButton.setAttribute("aria-label", isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+      themeButton.textContent = isDark ? "☀" : "☾";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
